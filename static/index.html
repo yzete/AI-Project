@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCare — Cadastro Veterinário de Animais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Fundo orgânico animado -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="floating-paws">
+      <svg class="paw paw-1" viewBox="0 0 64 64" fill="currentColor"><path d="M22 28c-4.4 0-8-4.5-8-10s3.6-10 8-10 8 4.5 8 10-3.6 10-8 10zm20 0c-4.4 0-8-4.5-8-10s3.6-10 8-10 8 4.5 8 10-3.6 10-8 10zM10 42c-3.9 0-7-4-7-9s3.1-9 7-9 7 4 7 9-3.1 9-7 9zm44 0c-3.9 0-7-4-7-9s3.1-9 7-9 7 4 7 9-3.1 9-7 9zM32 58c-9.9 0-18-6.3-18-14 0-6.1 7.2-14 18-14s18 7.9 18 14c0 7.7-8.1 14-18 14z"/></svg>
+      <svg class="paw paw-2" viewBox="0 0 64 64" fill="currentColor"><path d="M22 28c-4.4 0-8-4.5-8-10s3.6-10 8-10 8 4.5 8 10-3.6 10-8 10zm20 0c-4.4 0-8-4.5-8-10s3.6-10 8-10 8 4.5 8 10-3.6 10-8 10zM10 42c-3.9 0-7-4-7-9s3.1-9 7-9 7 4 7 9-3.1 9-7 9zm44 0c-3.9 0-7-4-7-9s3.1-9 7-9 7 4 7 9-3.1 9-7 9zM32 58c-9.9 0-18-6.3-18-14 0-6.1 7.2-14 18-14s18 7.9 18 14c0 7.7-8.1 14-18 14z"/></svg>
+      <svg class="paw paw-3" viewBox="0 0 64 64" fill="currentColor"><path d="M22 28c-4.4 0-8-4.5-8-10s3.6-10 8-10 8 4.5 8 10-3.6 10-8 10zm20 0c-4.4 0-8-4.5-8-10s3.6-10 8-10 8 4.5 8 10-3.6 10-8 10zM10 42c-3.9 0-7-4-7-9s3.1-9 7-9 7 4 7 9-3.1 9-7 9zm44 0c-3.9 0-7-4-7-9s3.1-9 7-9 7 4 7 9-3.1 9-7 9zM32 58c-9.9 0-18-6.3-18-14 0-6.1 7.2-14 18-14s18 7.9 18 14c0 7.7-8.1 14-18 14z"/></svg>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="12" fill="currentColor" opacity="0.14"/>
+          <path d="M14 17.5C12.3 17.5 11 15.7 11 13.5C11 11.3 12.3 9.5 14 9.5C15.7 9.5 17 11.3 17 13.5C17 15.7 15.7 17.5 14 17.5ZM26 17.5C24.3 17.5 23 15.7 23 13.5C23 11.3 24.3 9.5 26 9.5C27.7 9.5 29 11.3 29 13.5C29 15.7 27.7 17.5 26 17.5ZM9.5 24.5C8 24.5 6.8 22.9 6.8 21C6.8 19.1 8 17.5 9.5 17.5C11 17.5 12.2 19.1 12.2 21C12.2 22.9 11 24.5 9.5 24.5ZM30.5 24.5C29 24.5 27.8 22.9 27.8 21C27.8 19.1 29 17.5 30.5 17.5C32 17.5 33.2 19.1 33.2 21C33.2 22.9 32 24.5 30.5 24.5ZM20 31.5C14.8 31.5 11.5 28.4 11.5 25C11.5 21.8 15.1 18.5 20 18.5C24.9 18.5 28.5 21.8 28.5 25C28.5 28.4 25.2 31.5 20 31.5Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">VetCare</span>
+        <span class="brand-tag">Cuidado Veterinário &amp; Prontuário</span>
+      </div>
+    </div>
+
+    <div id="user-nav" class="user-nav hidden">
+      <div class="user-pill">
+        <span class="user-avatar" id="user-initials">VT</span>
+        <div class="user-meta">
+          <strong id="user-name-display">Tutor</strong>
+          <small id="user-email-display">email@exemplo.com</small>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn btn-ghost" type="button">
+        <span>Sair</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: HOME / AUTENTICAÇÃO -->
+    <section id="auth-view" class="view auth-layout">
+      <div class="hero-panel">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          Portal do Tutor &bull; Clínica Veterinária
+        </div>
+        <h1>O cuidado que o seu <span class="accent-text">melhor amigo</span> merece começa aqui.</h1>
+        <p class="hero-copy">
+          Crie sua conta gratuita para cadastrar seus gatos e cachorros com perfil completo — espécie, porte, peso e foto — sempre organizado em um só lugar.
+        </p>
+
+        <div class="feature-cards">
+          <div class="mini-card">
+            <span class="mini-icon">🐾</span>
+            <div>
+              <strong>Cadastros Ilimitados</strong>
+              <p>Adicione quantos gatos e cachorros fizerem parte da sua família.</p>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">🩺</span>
+            <div>
+              <strong>Dados Clínicos Essenciais</strong>
+              <p>Porte, peso em quilos e identificação visual sempre à mão.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card glass-card">
+        <div class="auth-tabs" role="tablist" aria-label="Autenticação">
+          <div class="tab-indicator" id="tab-indicator"></div>
+          <button class="tab-btn active" id="tab-login" role="tab" aria-selected="true" type="button">
+            Entrar
+          </button>
+          <button class="tab-btn" id="tab-register" role="tab" aria-selected="false" type="button">
+            Criar Conta
+          </button>
+        </div>
+
+        <div class="auth-forms-wrapper">
+          <!-- Formulário de Login -->
+          <form id="login-form" class="auth-form active" novalidate>
+            <div class="form-intro">
+              <h2>Bem-vindo de volta</h2>
+              <p>Acesse sua conta para gerenciar seus pets.</p>
+            </div>
+
+            <div class="field">
+              <label for="login-email">E-mail <span class="req">*</span></label>
+              <input id="login-email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="login-password">Senha <span class="req">*</span></label>
+              <input id="login-password" name="password" type="password" placeholder="Sua senha" autocomplete="current-password" required />
+            </div>
+
+            <p class="required-hint"><span class="req">*</span> Campos obrigatórios</p>
+
+            <button class="btn btn-primary btn-full" type="submit" id="login-submit">
+              <span class="btn-label">Entrar na Conta</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <!-- Formulário de Criação de Conta -->
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-intro">
+              <h2>Crie sua conta</h2>
+              <p>Leva menos de um minuto para começar.</p>
+            </div>
+
+            <div class="field">
+              <label for="reg-name">Nome completo <span class="req">*</span></label>
+              <input id="reg-name" name="full_name" type="text" placeholder="Ex: Maria Clara Silva" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="reg-email">E-mail <span class="req">*</span></label>
+              <input id="reg-email" name="email" type="email" placeholder="maria@exemplo.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="reg-phone">Telefone <span class="req">*</span></label>
+              <input id="reg-phone" name="phone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" required />
+            </div>
+
+            <div class="field">
+              <label for="reg-password">Senha <span class="req">*</span></label>
+              <input id="reg-password" name="password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" minlength="6" required />
+            </div>
+
+            <p class="required-hint"><span class="req">*</span> Campos obrigatórios</p>
+
+            <button class="btn btn-primary btn-full" type="submit" id="register-submit">
+              <span class="btn-label">Criar Conta e Acessar</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DASHBOARD DE CADASTRO DE ANIMAIS -->
+    <section id="dashboard-view" class="view dashboard-layout hidden">
+      <div class="dashboard-header">
+        <div>
+          <span class="badge-pill">Área do Tutor</span>
+          <h2>Olá, <span id="welcome-name" class="accent-text">Tutor</span>!</h2>
+          <p class="subtitle">Cadastre quantos animais quiser e mantenha o prontuário sempre atualizado.</p>
+        </div>
+        <div class="stats-pill">
+          <span class="stats-number" id="pet-count">0</span>
+          <span class="stats-label">Pets cadastrados</span>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Formulário de Cadastro de Pet -->
+        <aside class="glass-card pet-form-card">
+          <div class="card-heading">
+            <h3>Cadastrar Novo Animal</h3>
+            <p>Preencha os dados do seu pet abaixo.</p>
+          </div>
+
+          <form id="pet-form" novalidate>
+            <!-- Escolha Gato ou Cachorro -->
+            <div class="field">
+              <label>Espécie <span class="req">*</span></label>
+              <div class="species-grid" role="radiogroup" aria-label="Espécie do animal">
+                <label class="species-option">
+                  <input type="radio" name="species" value="dog" required />
+                  <span class="species-card">
+                    <span class="species-illustration" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none">
+                        <path d="M16 24C10 22 8 30 12 36C14 39 16 37 18 33" fill="#E87A5D" opacity="0.25"/>
+                        <path d="M48 24C54 22 56 30 52 36C50 39 48 37 46 33" fill="#E87A5D" opacity="0.25"/>
+                        <path d="M18 22C13 18 10 25 13 32C15 36 18 34 19 30M46 22C51 18 54 25 51 32C49 36 46 34 45 30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="18" y="18" width="28" height="30" rx="13" stroke="currentColor" stroke-width="2.6"/>
+                        <circle cx="26" cy="30" r="2.2" fill="currentColor"/>
+                        <circle cx="38" cy="30" r="2.2" fill="currentColor"/>
+                        <path d="M29 36.5C29 35.1 30.3 34.5 32 34.5C33.7 34.5 35 35.1 35 36.5C35 37.9 33.4 39 32 39C30.6 39 29 37.9 29 36.5Z" fill="currentColor"/>
+                        <path d="M28 42C29.5 43.5 31 43.5 32 42C33 43.5 34.5 43.5 36 42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <strong>Cachorro</strong>
+                    <small>Canino</small>
+                  </span>
+                </label>
+
+                <label class="species-option">
+                  <input type="radio" name="species" value="cat" required />
+                  <span class="species-card">
+                    <span class="species-illustration" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none">
+                        <path d="M19 25L16 12L28 19M45 25L48 12L36 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 26C18 19 24 17 32 17C40 17 46 19 46 26V35C46 43 40 48 32 48C24 48 18 43 18 35V26Z" stroke="currentColor" stroke-width="2.6"/>
+                        <circle cx="26" cy="31" r="2.2" fill="currentColor"/>
+                        <circle cx="38" cy="31" r="2.2" fill="currentColor"/>
+                        <path d="M30 36L32 38L34 36H30Z" fill="currentColor"/>
+                        <path d="M14 34H20M15 38H20M44 34H50M44 38H49" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M29 41.5C30.2 42.6 31.3 42.6 32 41.5C32.7 42.6 33.8 42.6 35 41.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <strong>Gato</strong>
+                    <small>Felino</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Nome do animal -->
+            <div class="field">
+              <label for="pet-name">Nome do animal <span class="req">*</span></label>
+              <input id="pet-name" name="name" type="text" placeholder="Ex: Thor, Luna, Mel..." required />
+            </div>
+
+            <!-- Tamanho -->
+            <div class="field">
+              <label>Tamanho <span class="req">*</span></label>
+              <div class="size-grid" role="radiogroup" aria-label="Tamanho do animal">
+                <label class="size-option">
+                  <input type="radio" name="size" value="pequeno" required />
+                  <span class="size-pill">Pequeno</span>
+                </label>
+                <label class="size-option">
+                  <input type="radio" name="size" value="medio" required />
+                  <span class="size-pill">Médio</span>
+                </label>
+                <label class="size-option">
+                  <input type="radio" name="size" value="grande" required />
+                  <span class="size-pill">Grande</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Peso em kilos -->
+            <div class="field">
+              <label for="pet-weight">Peso em quilos (kg) <span class="req">*</span></label>
+              <div class="input-unit">
+                <input id="pet-weight" name="weight_kg" type="number" step="0.1" min="0.1" max="300" placeholder="Ex: 5.4" required />
+                <span class="unit-badge">kg</span>
+              </div>
+            </div>
+
+            <!-- Foto do animal (opcional) -->
+            <div class="field">
+              <label for="pet-photo">Foto do animal <span class="opt">(opcional)</span></label>
+              <div id="photo-dropzone" class="dropzone" tabindex="0">
+                <input id="pet-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+                <div id="dropzone-placeholder" class="dropzone-content">
+                  <span class="dropzone-icon">📷</span>
+                  <strong>Clique ou arraste uma foto</strong>
+                  <small>JPG, PNG ou WEBP até 5 MB</small>
+                </div>
+                <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+                  <img id="photo-preview" alt="Pré-visualização do animal" />
+                  <button type="button" id="remove-photo-btn" class="remove-photo-btn" title="Remover foto">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="required-hint"><span class="req">*</span> Campos obrigatórios</p>
+
+            <button class="btn btn-primary btn-full" type="submit" id="pet-submit">
+              <span class="btn-label">Cadastrar Animal</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+        </aside>
+
+        <!-- Lista de Animais Cadastrados -->
+        <div class="pets-collection">
+          <div class="collection-header">
+            <h3>Meus Animais</h3>
+            <span class="collection-hint">Todos os pets cadastrados aparecem aqui</span>
+          </div>
+
+          <div id="pets-empty" class="empty-state glass-card">
+            <div class="empty-icon">🐾</div>
+            <h4>Nenhum animal cadastrado ainda</h4>
+            <p>Use o formulário ao lado para cadastrar seu primeiro gato ou cachorro!</p>
+          </div>
+
+          <div id="pets-grid" class="pets-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
